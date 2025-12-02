@@ -1,0 +1,11 @@
+[[Prop]]
+name = "Pantry"
+args.content = "Tomato"
+
+[[Prop]]
+name = "Pantry"
+args.content = "Potato"
+
+[Goal]
+name = "Tasty"
+args = {}

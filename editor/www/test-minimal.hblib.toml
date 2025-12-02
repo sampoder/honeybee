@@ -1,0 +1,16 @@
+[Type.Test]
+params = {}
+info.title = "test"
+info.code = "test"
+
+[Prop.P_Test]
+params = {}
+info.title = "test"
+info.code = "test"
+
+[Function.F_Test]
+params = {}
+ret = "Test"
+condition = []
+info.description = "test"
+info.code = "test"

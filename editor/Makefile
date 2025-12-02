@@ -24,14 +24,14 @@ DIAGRAM_OBJECTS := $(patsubst \
 all: \
 	$(OUT_DIR)/elm.js \
 	$(OUT_DIR)/pkg/honeybee.js \
-	$(OUT_DIR)/std-bio.hblib.toml \
+	$(OUT_DIR)/nonstd-nums.hblib.toml \
 	$(DIAGRAM_OBJECTS)
 
 .PHONY: clean
 clean:
 	rm $(OUT_DIR)/elm.js
 	rm $(OUT_DIR)/pkg/honeybee.js
-	rm $(OUT_DIR)/std-bio.hblib.toml
+	rm $(OUT_DIR)/nonstd-nums.hblib.toml
 	rm $(OUT_DIR)/assets/diagrams/svg/*.svg
 
 $(OUT_DIR)/elm.js: $(wildcard src/*.elm)
@@ -52,16 +52,16 @@ $(OUT_DIR)/pkg/honeybee.js: $(wildcard ../backend/src/*.rs)
 		--out-dir ../$(HERE_DIR)/$(OUT_DIR)/pkg \
 		--target web
 
-$(OUT_DIR)/std-bio.hblib.toml: $(wildcard ../library-generator/*.py)
+$(OUT_DIR)/nonstd-nums.hblib.toml: $(wildcard ../library-generator/*.py)
 	uv run \
 		--project ../library-generator \
 		ty check && \
 	uv run \
 		--project ../library-generator/ \
-		../library-generator/std-bio.py \
-		> $(OUT_DIR)/std-bio.hblib.toml && \
+		../library-generator/nonstd-nums.py \
+		> $(OUT_DIR)/nonstd-nums.hblib.toml && \
 	cd ../backend/ && \
-	cargo run -- validate -l ../$(HERE_DIR)/$(OUT_DIR)/std-bio.hblib.toml
+	cargo run -- validate -l ../$(HERE_DIR)/$(OUT_DIR)/nonstd-nums.hblib.toml
 
 $(OUT_DIR)/assets/diagrams/svg/%.svg: $(OUT_DIR)/assets/diagrams/dot/%.dot
 

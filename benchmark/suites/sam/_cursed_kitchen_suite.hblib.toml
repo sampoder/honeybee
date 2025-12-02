@@ -1,0 +1,156 @@
+[Prop.Pantry]
+params.content = "Str"
+
+[Type.Ingredient]
+params.type = "Str"
+
+[Function.take_out_of_pantry]
+params = {}
+ret = "Ingredient"
+condition = ["Pantry { content = ret.type }"]
+
+[Type.Pasta]
+params = {}
+
+[Type.Fries]
+params = {}
+
+[Type.Salad]
+params = {}
+
+[Type.Soup]
+params.base = "Str"
+
+[Type.IceCream]
+params.base = "Str"
+
+[Type.Milkshake]
+params.soup_base = "Str"
+params.ice_cream_base = "Str"
+
+[Type.BurntMeal]
+params = {}
+
+[Type.MagicMeal]
+params = {}
+
+[Type.Tasty]
+params = {}
+
+[Type.Hungry]
+params = {}
+
+[Type.Angry]
+params = {}
+
+[Type.NotTasty]
+params = {}
+
+[Function.make_soup]
+params.base = "Ingredient"
+ret = "Soup"
+condition = [
+    'ret.base = base.type'
+]
+
+[Function.make_pasta]
+params.base = "Ingredient"
+ret = "Pasta"
+condition = [
+  'base.type = "Tomato"'
+]
+
+[Function.make_fries]
+params.base = "Ingredient"
+ret = "Fries"
+condition = [
+  'base.type = "Potato"'
+]
+
+[Function.make_salad]
+params.primary = "Ingredient"
+params.secondary = "Ingredient"
+ret = "Salad"
+condition = [
+  "primary.type != secondary.type"
+]
+
+[Function.make_ice_cream]
+params.soup = "Soup"
+ret = "IceCream"
+condition = [
+    "ret.base = soup.base"
+]
+
+[Function.make_ice_cream_from_milkshake]
+params.source = "Milkshake"
+ret = "IceCream"
+condition = [
+    'ret.base = "Milkshake"'
+]
+
+[Function.make_milkshake]
+params.soup = "Soup"
+params.ice_cream = "IceCream"
+ret = "Milkshake"
+condition = [
+    "soup.base != ice_cream.base",
+    'ice_cream.base != "Milkshake"',
+    "ret.soup_base = soup.base",
+    "ret.ice_cream_base = ice_cream.base",
+]
+
+[Function.burn_meal]
+params = {}
+ret = "BurntMeal"
+condition = []
+
+[Function.serve_burnt_meal]
+params.meal = "BurntMeal"
+ret = "NotTasty"
+condition = []
+
+[Function.serve_ice_cream]
+params.meal = "IceCream"
+ret = "Tasty"
+condition = []
+
+[Function.serve_pasta]
+params.meal = "Pasta"
+ret = "Tasty"
+condition = []
+
+[Function.serve_salad]
+params.meal = "Salad"
+ret = "Tasty"
+condition = []
+
+[Function.serve_milkshake]
+params.meal = "Milkshake"
+ret = "Tasty"
+condition = []
+
+[Function.serve_soup]
+params.meal = "Soup"
+ret = "NotTasty"
+condition = []
+
+[Function.serve_fries]
+params.meal = "Fries"
+ret = "Hungry"
+condition = []
+
+[Function.serve_more_food_to_hungry]
+params.state = "Hungry"
+ret = "Tasty"
+condition = []
+
+[Function.serve_more_food_to_not_tasty]
+params.state = "NotTasty"
+ret = "Angry"
+condition = []
+
+[Function.serve_more_food]
+params.state = "Tasty"
+ret = "Tasty"
+condition = []
